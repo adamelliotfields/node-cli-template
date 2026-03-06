@@ -1,0 +1,20 @@
+import { builtinModules } from 'node:module'
+
+import { defineConfig } from 'rolldown'
+
+export default defineConfig({
+  input: 'src/index.ts',
+  platform: 'node',
+  output: {
+    file: 'dist/cowsay.cjs',
+    format: 'cjs'
+  },
+  external: [
+    // exclude node built-ins
+    ...builtinModules,
+    ...builtinModules.map((m) => `node:${m}`)
+  ],
+  resolve: {
+    extensions: ['.ts', '.js', '.json']
+  }
+})

@@ -1,0 +1,10 @@
+{
+  "main": "dist/cowsay.cjs",
+  "output": "dist/cowsay.exe",
+  "disableExperimentalSEAWarning": true,
+  "useCodeCache": false,
+  "useSnapshot": false,
+  "assets": {
+    "package.json": "package.json"
+  }
+}
