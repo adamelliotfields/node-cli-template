@@ -1,7 +1,6 @@
 # https://docs.github.com/en/get-started/git-basics/configuring-git-to-handle-line-endings
 * text=auto
-
-# all biome files must be LF
-*.js text eol=lf
+*.md text eol=lf
 *.ts text eol=lf
 *.json text eol=lf
+*.yaml text eol=lf
