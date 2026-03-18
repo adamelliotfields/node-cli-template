@@ -1,36 +1,29 @@
-const RESET = '\x1b[0m'
-const RAINBOW = [
-  '\x1b[91m', // red
-  '\x1b[93m', // yellow
-  '\x1b[92m', // green
-  '\x1b[96m', // cyan
-  '\x1b[94m', // blue
-  '\x1b[95m' // magenta
+import { styleText } from 'node:util'
+
+const RAINBOW: Parameters<typeof styleText>[0][] = [
+  'red',
+  'yellow',
+  'green',
+  'cyan',
+  'blue',
+  'magenta'
 ]
 
-/** Determines whether to use color in terminal output. */
-export function shouldUseColor(): boolean {
-  return Boolean(process.stdout.isTTY)
-}
-
-/** Applies rainbow colors to each character of a string. */
-export function rainbowize(text: string, useColor: boolean): string {
-  if (!useColor) return text
+function rainbowize(text: string): string {
   return text
     .split('')
     .map((char, i) => {
       if (char === ' ' || char === '\n') return char
-      return `${RAINBOW[i % RAINBOW.length]}${char}${RESET}`
+      return styleText(RAINBOW[i % RAINBOW.length], char)
     })
     .join('')
 }
 
-/** Wraps text to a specified width, breaking on word boundaries. */
 export function wrapText(text: string, width: number): string[] {
   const words = text.split(/\s+/)
   const lines: string[] = []
-  let currentLine = ''
 
+  let currentLine = ''
   for (const word of words) {
     if (currentLine.length === 0) {
       currentLine = word
@@ -49,12 +42,7 @@ export function wrapText(text: string, width: number): string[] {
   return lines.length > 0 ? lines : ['']
 }
 
-export function cowsay(
-  message: string,
-  useColor: boolean,
-  wrap: boolean,
-  wrapWidth: number
-): string {
+export function cowsay(message: string, wrap: boolean, wrapWidth: number): string {
   const lines = wrap ? wrapText(message, wrapWidth) : [message]
   const maxLen = Math.max(...lines.map((l: string) => l.length))
   const top = '_'.repeat(maxLen + 2)
@@ -73,7 +61,8 @@ export function cowsay(
     bubble = middle.join('\n')
   }
 
-  const cow = ` ${top}
+  const cow = `\
+ ${top}
 ${bubble}
  ${bottom}
         \\   ^__^
@@ -81,5 +70,6 @@ ${bubble}
             (__)\\       )\\/\\
                 ||----w |
                 ||     ||`
-  return rainbowize(cow, useColor)
+
+  return rainbowize(cow)
 }
