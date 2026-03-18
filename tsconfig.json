@@ -3,6 +3,7 @@
   "extends": ["@tsconfig/node-lts/tsconfig.json"],
   "exclude": ["dist", "node_modules"],
   "compilerOptions": {
+    "types": ["*"],
     "noEmit": true,
     "module": "preserve",
     "moduleResolution": "bundler",
