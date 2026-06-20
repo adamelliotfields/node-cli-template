@@ -18,10 +18,6 @@ This is an opinionated template for building command-line applications in Node.j
 └── tsconfig.json
 ```
 
-## Development
-
-Use `pnpm` locally and `npm` in CI. After updating packages with `pnpm update`, run `npm i --package-lock-only` to sync the lock file.
-
 ## Formatting
 
 Use StandardJS style:
@@ -41,16 +37,16 @@ arrowParens: always
 
 ## Type Checking
 
-Use `pnpm check` to check for TypeScript errors. Use `tsgo` not `tsc` otherwise.
+Use `npm run check` to check for TypeScript errors. Use `tsgo` not `tsc` otherwise.
 
 ## Linting
 
-Use `pnpm lint:fix` to automatically fix errors with Biome.
+Use `npm run lint:fix` to automatically fix errors with Biome.
 
 ## Testing
 
-Use `pnpm test` to run tests with `node --test`. We use `node:test` and `node:assert/strict`.
+Use `npm run test` to run tests with `node --test`. We use `node:test` and `node:assert/strict`.
 
 ## Building
 
-Use `pnpm build:cjs` to strip types and bundle with Rolldown.
+Use `npm run build:cjs` to strip types and bundle with Rolldown.
