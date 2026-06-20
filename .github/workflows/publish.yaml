@@ -16,11 +16,11 @@ jobs:
     environment: production
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Setup node
         uses: actions/setup-node@v6
         with:
-          node-version: 25
+          node-version: 26
           registry-url: https://registry.npmjs.org
       - name: Install
         run: npm ci

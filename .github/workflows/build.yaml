@@ -14,11 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Setup
         uses: actions/setup-node@v6
         with:
-          node-version: 25
+          node-version: 26
       - name: Install
         run: npm ci
       - name: Check
