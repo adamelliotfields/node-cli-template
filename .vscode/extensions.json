@@ -1,4 +1,4 @@
 {
-  "recommendations": ["biomejs.biome", "typescriptteam.native-preview"],
+  "recommendations": ["biomejs.biome", "redhat.vscode-yaml"],
   "unwantedRecommendations": []
 }

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-import pkg from '../package.json' with { type: 'json' }
 import {
   type CliOptions,
   formatHelp,
   type HelpArguments,
   type HelpOptions,
   parseCliArgs
-} from './cli.ts'
-import { cowsay } from './utils.ts'
+} from '@/cli'
+import { cowsay } from '@/utils'
+import pkg from '../package.json' with { type: 'json' }
 
 const cliOptions = {
   width: { type: 'string', short: 'w', default: '40' },

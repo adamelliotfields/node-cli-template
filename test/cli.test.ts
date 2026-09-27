@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { type CliOptions, formatHelp, parseCliArgs } from '../src/cli.ts'
+import { type CliOptions, formatHelp, parseCliArgs } from '@/cli'
 
 describe('cli', () => {
   it('should format help message', () => {

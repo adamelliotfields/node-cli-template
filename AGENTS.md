@@ -35,18 +35,12 @@ objectWrap: preserve
 arrowParens: always
 ```
 
-## Type Checking
+## Commands
 
-Use `npm run check` to check for TypeScript errors. Use `tsgo` not `tsc` otherwise.
-
-## Linting
+Use `npm run check` to check for TypeScript errors.
 
 Use `npm run lint:fix` to automatically fix errors with Biome.
 
-## Testing
-
-Use `npm run test` to run tests with `node --test`. We use `node:test` and `node:assert/strict`.
-
-## Building
+Use `npm run test:coverage` to run tests with `oxnode --test` using `node:test` and `node:assert/strict`.
 
 Use `npm run build:cjs` to strip types and bundle with Rolldown.

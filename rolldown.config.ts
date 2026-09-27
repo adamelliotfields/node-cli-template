@@ -28,8 +28,8 @@ function seaConfig(): Plugin {
 }
 
 export default defineConfig({
-  input: 'src/main.ts',
   platform: 'node',
+  input: 'src/main.ts',
   output: {
     file: join('dist', `${pkg.name}.cjs`),
     format: 'cjs'
@@ -40,6 +40,9 @@ export default defineConfig({
     ...builtinModules.map((m) => `node:${m}`)
   ],
   resolve: {
+    alias: {
+      '@': './src'
+    },
     extensions: ['.ts', '.js', '.json', '.node']
   },
   plugins: [seaConfig()]

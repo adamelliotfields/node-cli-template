@@ -5,25 +5,34 @@
   "version": "0.1.0",
   "type": "module",
   "bin": {
-    "cowsay": "./src/main.ts"
+    "cowsay": "./dist/cowsay.cjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=25.5"
   },
   "scripts": {
-    "start": "node src/main.ts",
-    "check": "tsgo -p .",
+    "start": "$npm_execpath run build:cjs && node dist/cowsay.cjs",
+    "dev": "oxnode src/main.ts",
+    "check": "tsc -p .",
     "lint": "biome ci .",
     "lint:fix": "biome check --fix .",
-    "test": "node --test test/*.test.ts",
+    "test": "oxnode --test test/**/*.test.ts",
+    "test:coverage": "oxnode --test --experimental-test-coverage --test-coverage-include='src/**' test/**/*.test.ts",
     "build": "$npm_execpath run build:cjs && npm run build:bin",
     "build:cjs": "rolldown -c",
     "build:bin": "$npm_node_execpath --build-sea dist/sea-config.json",
-    "clean": "rimraf dist"
+    "prepare": "$npm_execpath run build:cjs",
+    "clean": "rm -rf dist"
   },
   "devDependencies": {
     "@biomejs/biome": "^2",
-    "@tsconfig/node-lts": "^24",
+    "@oxc-node/cli": "~0.1",
+    "@tsconfig/node26": "^26",
     "@types/node": "^26",
-    "@typescript/native-preview": "latest",
-    "rimraf": "^6",
-    "rolldown": "^1"
+    "rolldown": "^1",
+    "typescript": "^7"
   }
 }
